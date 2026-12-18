@@ -1,0 +1,82 @@
+[build-system]
+requires = ["hatchling>=1.25.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "livekit-voice-agent-starter"
+version = "0.1.0"
+description = "Production starter for real-time Voice AI agents (ASR -> LLM -> TTS) with LiveKit, ElevenLabs, structured multi-turn dialogue state, barge-in handling, and latency telemetry."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+authors = [
+    { name = "Krishna Bairagi", email = "krishnabairagi2001@gmail.com" },
+]
+keywords = [
+    "livekit",
+    "voice-ai",
+    "webrtc",
+    "elevenlabs",
+    "ai-agents",
+    "asr",
+    "tts",
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Topic :: Multimedia :: Sound/Audio :: Speech",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = [
+    "pydantic>=2.7.0",
+    "pydantic-settings>=2.3.0",
+    "httpx>=0.27.0",
+]
+
+[project.optional-dependencies]
+livekit = [
+    "livekit-agents>=1.0.0",
+    "livekit-plugins-deepgram>=1.0.0",
+    "livekit-plugins-elevenlabs>=1.0.0",
+    "livekit-plugins-openai>=1.0.0",
+    "livekit-plugins-silero>=1.0.0",
+]
+dev = [
+    "pytest>=8.2.0",
+    "pytest-asyncio>=0.23.0",
+    "ruff>=0.6.0",
+]
+
+[project.scripts]
+voice-agent = "voice_agent.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/krishna-bairagi/livekit-voice-agent-starter"
+Repository = "https://github.com/krishna-bairagi/livekit-voice-agent-starter"
+Issues = "https://github.com/krishna-bairagi/livekit-voice-agent-starter/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/voice_agent"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+src = ["src", "tests", "examples"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "SIM", "ASYNC", "RUF"]
+ignore = ["B008"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
